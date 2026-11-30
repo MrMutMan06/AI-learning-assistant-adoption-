@@ -23,13 +23,13 @@ https://data.mendeley.com/datasets/nv2343nwsb/2
 - Patrick ~ Creating at least two reusable functions 
 - Hevel ~ Initial report - initial observations and potential data quality issues
 
-## Timetable (final deadline: Mon 30 Nov)
+## Timetable (final deadline: Wed 2 Dec)
 | Dates | Stage | Done when |
 |---|---|---|
 | Mon 23 – Tue 24 Nov | Foundations | Repo restructured, Week 2 work pushed, both waves combined |
 | Wed 25 – Thu 26 Nov | Cleaning | Cleaned data saved in data/processed/ and still ≥ 15,000 rows × 10 columns |
 | Fri 27 – Sat 28 Nov | Answers and charts | 5 RQs answered, 5 charts exported to visuals/ with captions, findings summary written |
-| Sun 29 – Mon 30 Nov | Report and submission | Restart & Run All works, report PDF and slides done, v1.0 tagged and submitted |
+| Sun 29 Nov – Wed 2 Dec | Report and submission | Restart & Run All works, report PDF and slides done, v1.0 tagged and submitted |
 
 ## Roles (W3)
 - Patrick ~ Combining both survey waves (adding a year column and one shared uses_chatgpt column from Q13) by Tue 24 Nov, the before/after cleaning summary by Thu 26 Nov and answering RQ5 by Fri 27 Nov
@@ -46,8 +46,8 @@ https://data.mendeley.com/datasets/nv2343nwsb/2
 - Lorine ~ Distribution histogram (RQ3) with its caption by Fri 27 Nov
 
 ## Roles (W5)
-- Patrick ~ The report's dataset and ethics section by Fri 27 Nov, and integrating the notebooks so Restart & Run All works by Sun 29 Nov
-- Hevel ~ The report's methods and cleaning section by Sat 28 Nov, and the presentation slides by Sun 29 Nov
-- Aaron ~ Report recommendations and limitations and assembling the final report by Sun 29 Nov, the v1.0 tag and the Blackboard submission on Mon 30 Nov
+- Patrick ~ The report's dataset and ethics section by Fri 27 Nov, and integrating the notebooks so Restart & Run All works by Tue 1 Dec
+- Hevel ~ The report's methods and cleaning section by Sat 28 Nov, and the presentation slides by Tue 1 Dec
+- Aaron ~ Report recommendations and limitations and assembling the final report by Tue 1 Dec, the v1.0 tag and the Blackboard submission on Wed 2 Dec
 - Frank ~ The report's results paragraph for RQ4 by Sat 28 Nov
 - Lorine ~ Finalising the README and the report's background, objectives and references by Sat 28 Nov
