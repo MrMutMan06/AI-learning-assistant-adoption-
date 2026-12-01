@@ -11,7 +11,7 @@ Summarising (32.9% of users often or always), brainstorming (31.8%) and research
 Agreement that ChatGPT improves grades rises steadily with use, from 2.92 for rare users to 4.10 for extensive users (1–5 scale), and agreement that it increases study efficiency rises similarly, to above 4.
 
 **3. Paid subscribers are somewhat more satisfied than free users (RQ3).**
-66% of subscription users are satisfied with the help ChatGPT gives, against 58% of free-version users (means 3.74 vs 3.57 on a 1–5 scale). The gap is real but modest; free users make up the large majority (about 27,000 of 31,000).
+On a satisfaction score combining assistance, quality and accuracy (Q24e–g), subscribers average 3.56 against 3.37 for free users (1–5 scale), and 43% of subscribers are satisfied overall against 33% of free users. The order holds for each statement and in both years, but the two groups' distributions overlap heavily, and free users are the large majority (27,138 of 31,060). Accuracy is the aspect every group is least satisfied with.
 
 **4. More use goes with more positive feelings, not more negative ones (RQ4).**
 The average positive-emotion score rises from 2.58 for rare users to 3.66 for extensive users, while negative emotions stay close to 2 ("rarely") at every level of use. The pattern is the same in both years.
