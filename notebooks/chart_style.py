@@ -60,7 +60,7 @@ def apply_style():
         "font.size": 11,
         "text.color": TEXT,
         "axes.titlesize": 14,
-        "axes.titleweight": "semibold",
+        "axes.titleweight": "bold",
         "axes.titlelocation": "left",
         "axes.titlepad": 14,
         "axes.labelsize": 11,
