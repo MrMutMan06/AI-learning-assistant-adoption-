@@ -14,7 +14,7 @@ How do university students use ChatGPT, how do they feel about it and what do th
 
 ## Key findings
 1. **Students mainly use ChatGPT to digest and generate ideas, and this use is growing (RQ1).** Summarising (32.9% of users often/always), brainstorming (31.8%) and research assistance (28.4%) lead. Frequent use rose for all 12 tasks between 2023–24 and 2024–25, most for study assistance (+11.2 percentage points).
-2. **Heavier users believe ChatGPT helps them more (RQ2).** Agreement that it improves grades rises from 2.92 (rare users) to 4.10 (extensive users) on a 1–5 scale.
+2. **Heavier users believe ChatGPT helps them more (RQ2).** Agreement that it improves grades rises from 2.91 (rare users) to 4.10 (extensive users) on a 1–5 scale.
 3. **Paid subscribers are only somewhat more satisfied (RQ3).** Their mean satisfaction is 3.56 against 3.37 for free users, and the two distributions overlap heavily.
 4. **More use goes with more positive emotions, not more negative ones (RQ4).** Positive emotions rise from 2.58 to 3.66 with use, while negative emotions stay near 2.
 5. **Policy awareness is rising but low (RQ5).** Students aware of an institutional ChatGPT policy rose from 24.6% to 33.2%, but about half still don't know whether one exists.
@@ -49,44 +49,50 @@ jupyter notebook                   # opens Jupyter in the browser
 To rebuild the report PDF you also need [pandoc](https://pandoc.org/) and a LaTeX installation with `xelatex`, then run `bash report/build_report.sh`.
 
 ## Execution order
-Open each notebook from inside `notebooks/` and use **Kernel → Restart & Run All**. Every notebook uses relative paths.
+The notebooks are numbered in the order they run, following the brief's four stages (01 foundations, 02 exploration, 03 cleaning and analysis, 04 visualisation). Open them from inside `notebooks/` and use **Kernel → Restart & Run All** on each, in order. Every notebook uses relative paths, and the whole repository rebuilds from the two raw CSVs alone. This was tested by deleting every generated file and re-running all 14 notebooks.
 
 | Step | Notebook | Reads | Produces |
 |---|---|---|---|
-| 1 | `01_foundations (1).ipynb` | `data/raw/` | Python fundamentals and the shape proof (≥ 15,000 × 10) |
-| 2 | `displaying_the_data.ipynb`, `week_02_quality_audit.ipynb` | `data/raw/` | Exploration, profile and quality audit (`docs/quality_audit_table.csv`) |
-| 3 | `merged_datasets.ipynb` | `data/raw/` (both waves) | `data/raw/combined_waves.csv` (with `year` and `uses_chatgpt`) |
-| 4 | `clean_combined_waves.ipynb` | `combined_waves.csv` | `data/processed/combined_waves_clean.csv` |
-| 5 | `before_and_after_cleaning.ipynb` | raw and cleaned combined files | Before/after cleaning summary |
-| 6 | `03_rq1_tasks.ipynb` | cleaned data | RQ1 tables, `report/rq1_tasks_by_year.csv` |
-| 7 | RQ2 notebook, `RQ3.ipynb`, `RQ4.ipynb`, `RQ5.ipynb` | cleaned data | RQ2–RQ5 tables and charts in `visuals/` |
-| 8 | `04_rq1_line_chart.ipynb` | `report/rq1_tasks_by_year.csv` | `visuals/rq1_tasks_over_time.png` |
+| 01 | `01_foundations.ipynb` | `data/raw/` | Python fundamentals and the shape proof (≥ 15,000 × 10) |
+| 02a | `02a_data_loading.ipynb` | `data/raw/` | Loading both waves and first look at the data |
+| 02b | `02b_exploration.ipynb` | `data/raw/` | `head`, `tail`, `info`, `describe` and profile |
+| 02c | `02c_quality_audit.ipynb` | `data/raw/` | Quality audit (`docs/quality_audit_table.csv`) |
+| 02d | `02d_reusable_functions.ipynb` | `data/raw/` | Reusable validation and missingness functions |
+| 03a | `03a_combine_waves.ipynb` | `data/raw/` (both waves) | `data/processed/combined_waves.csv` (adds `year`, `uses_chatgpt`) |
+| 03b | `03b_cleaning.ipynb` | `combined_waves.csv` | `data/processed/combined_waves_clean.csv` |
+| 03c | `03c_before_after_cleaning.ipynb` | both combined files | Before/after cleaning summary |
+| 03d | `03d_rq1_tasks.ipynb` | cleaned data | RQ1 tables, `report/rq1_tasks_by_year.csv` |
+| 03e | `03e_rq2_benefits.ipynb` | cleaned data | RQ2 table, `visuals/usage_vs_efficiency_grades.png` (comparison bar chart) |
+| 03f | `03f_rq3_satisfaction.ipynb` | cleaned data | RQ3 tables, `visuals/rq3_satisfaction_histogram.png` (distribution histogram) |
+| 03g | `03g_rq4_emotions.ipynb` | cleaned data | RQ4 tables, `visuals/rq4_emotions_by_use.png` (grouped bar chart) |
+| 03h | `03h_rq5_policy.ipynb` | cleaned data | RQ5 results, `visuals/rq5_policy_awareness.png` (category-share bar chart) |
+| 04 | `04_rq1_line_chart.ipynb` | `report/rq1_tasks_by_year.csv` | `visuals/rq1_tasks_over_time.png` (time-series line chart) |
 
-The cleaned file is already committed, so steps 6–8 can be run on their own. All charts share the style in `notebooks/chart_style.py`.
+The processed files are committed, so any notebook from 03c onwards can also be run on its own. All charts share the style in `notebooks/chart_style.py`. Cleaning decisions and their reasons are in `docs/cleaning_log.md`.
 
 ## Folder structure
 ```
 AI_learning_assistant_adoption/
 ├── README.md, requirements.txt, .gitignore
 ├── data/
-│   ├── raw/           original survey CSVs (both waves) and the combined file
-│   └── processed/     combined_waves_clean.csv (analysis dataset)
-├── docs/              dataset documentation, data dictionary, proposal, questionnaires
-├── notebooks/         all analysis notebooks + chart_style.py
-├── visuals/           exported PNG charts (one per research question)
-├── report/            final_report.pdf (+ source .md and build script), findings summary
-├── presentation/      final slides
+│   ├── raw/           the two original survey CSVs (never modified)
+│   └── processed/     combined_waves.csv (both waves) and combined_waves_clean.csv (analysis dataset)
+├── docs/              dataset documentation, data dictionary, cleaning log, quality audit, proposal, questionnaires
+├── notebooks/         numbered notebooks 01–04 + chart_style.py
+├── visuals/           the five exported PNG charts
+├── report/            final_report.pdf (+ source .md and build script), findings summary, dataset and ethics section
+├── presentation/      final_slides.pdf
 └── instructions/      the project brief
 ```
 
 ## Team contributions
 | Member | Contributions |
 |---|---|
-| **Aaron** | Repository setup and restructure; data dictionary and data display (W2); RQ1 analysis; shared chart style; RQ1 time-series line chart; findings summary; report recommendations and limitations; final report assembly; v1.0 tag and submission. Also completed RQ3 (analysis and distribution histogram), this README and the report's background, objectives and references after these were reassigned on 1 Dec. |
+| **Aaron** | Repository setup and restructure; data dictionary and data display (W2); RQ1 analysis; shared chart style; RQ1 time-series line chart; findings summary; report recommendations and limitations; final report assembly; notebook integration (numbered run order, reproducible cleaning, cleaning log, RQ2 correction), done together with the group on a call on 1 Dec; v1.0 tag and submission. Also completed RQ3 (analysis and distribution histogram), this README and the report's background, objectives and references after these were reassigned on 1 Dec. |
 | **Frank** | Beginner Python notebook (`01_foundations`); data cleanliness check (W2); RQ4 analysis, grouped bar chart and report results paragraph |
 | **Hevel** | Loading and shape proof (W1); initial observations and data-quality issues (W2); data cleaning and processed dataset; RQ2 analysis and comparison bar chart; report methods and cleaning section; presentation slides |
 | **Lorine** | Project proposal (W1); loading the datasets with relative paths (W2) |
-| **Patrick** | Dataset verification and documentation (W1); reusable functions (W2); combining the survey waves; before/after cleaning summary; RQ5 analysis and category-share chart; report dataset and ethics section; notebook integration |
+| **Patrick** | Dataset verification and documentation (W1); reusable functions (W2); combining the survey waves; before/after cleaning summary; RQ5 analysis and category-share chart; report dataset and ethics section |
 
 ### Weekly role plan (as agreed)
 <details>

@@ -8,7 +8,7 @@
 Summarising (32.9% of users often or always), brainstorming (31.8%) and research assistance (28.4%) are the most common tasks; creative and professional writing are the least common (12.9% and 15.2%). Frequent use rose for **all 12 tasks** between 2023–24 and 2024–25, most of all for study assistance (+11.2 percentage points) and summarising (+10.0 pp), while coding assistance stayed flat (+0.2 pp). The main difference between fields is coding: 29.9% of Applied Sciences students use ChatGPT often for coding, compared with 12–17% in the other fields.
 
 **2. Heavier users believe ChatGPT helps them more (RQ2).**
-Agreement that ChatGPT improves grades rises steadily with use, from 2.92 for rare users to 4.10 for extensive users (1–5 scale), and agreement that it increases study efficiency rises similarly, to above 4.
+Agreement that ChatGPT improves grades rises steadily with use, from 2.91 for rare users to 4.10 for extensive users (1–5 scale), and agreement that it increases study efficiency rises similarly, to above 4.
 
 **3. Paid subscribers are somewhat more satisfied than free users (RQ3).**
 On a satisfaction score combining assistance, quality and accuracy (Q24e–g), subscribers average 3.56 against 3.37 for free users (1–5 scale), and 43% of subscribers are satisfied overall against 33% of free users. The order holds for each statement and in both years, but the two groups' distributions overlap heavily, and free users are the large majority (27,138 of 31,060). Accuracy is the aspect every group is least satisfied with.

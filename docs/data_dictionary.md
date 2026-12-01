@@ -4,10 +4,10 @@
 
 | Wave | File | Shape (rows × columns) |
 |---|---|---|
-| 2023–24 | `data/raw(2023-2024).csv` | 23,218 × 174 |
-| 2024–25 | `data/raw(2024-2025).csv` | 22,963 × 180 |
+| 2023–24 | `data/raw/raw(2023-2024).csv` | 23,218 × 174 |
+| 2024–25 | `data/raw/raw(2024-2025).csv` | 22,963 × 180 |
 
-Every column is named after its question number in the questionnaires (`data/questionnaire(2023-2024).pdf`, `data/questionnaire(2024-2025).pdf`). Almost every answer is stored as a **number code**. This dictionary covers the columns our research questions use and translates their codes back into meaning.
+Every column is named after its question number in the questionnaires (`docs/questionnaire(2023-2024).pdf`, `docs/questionnaire(2024-2025).pdf`). Almost every answer is stored as a **number code**. This dictionary covers the columns our research questions use and translates their codes back into meaning.
 
 ## How to read this dictionary
 
