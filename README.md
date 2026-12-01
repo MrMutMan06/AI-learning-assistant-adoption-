@@ -88,13 +88,14 @@ AI_learning_assistant_adoption/
 ## Team contributions
 | Member | Contributions |
 |---|---|
-| **Aaron** | Repository setup and restructure; data dictionary and data display (W2); RQ1 analysis; shared chart style; RQ1 time-series line chart; findings summary; report recommendations and limitations; final report assembly; notebook integration (numbered run order, reproducible cleaning, cleaning log, RQ2 correction), done together with the group on a call on 1 Dec; v1.0 tag and submission. Also completed RQ3 (analysis and distribution histogram), this README and the report's background, objectives and references after these were reassigned on 1 Dec. |
+| **Aaron** | Repository setup and restructure; project proposal (W1); data dictionary and data display (W2); RQ1 analysis; shared chart style; RQ1 time-series line chart; findings summary; report recommendations and limitations; final report assembly; notebook integration (numbered run order, reproducible cleaning, cleaning log, RQ2 correction), done together with the group on a call on 1 Dec; v1.0 tag and submission. Also completed RQ3 (analysis and distribution histogram), this README and the report's background, objectives and references. |
 | **Frank** | Beginner Python notebook (`01_foundations`); data cleanliness check (W2); RQ4 analysis, grouped bar chart and report results paragraph |
-| **Hevel** | Loading and shape proof (W1); initial observations and data-quality issues (W2); data cleaning and processed dataset; RQ2 analysis and comparison bar chart; report methods and cleaning section; presentation slides |
-| **Lorine** | Project proposal (W1); loading the datasets with relative paths (W2) |
+| **Hevel** | Loading and shape proof (W1); loading the datasets with relative paths (W2); initial observations and data-quality issues (W2); data cleaning and processed dataset; RQ2 analysis and comparison bar chart; report methods and cleaning section; presentation slides |
+| **Lorine** | One commit: corrected her student ID and typos in this README (10 Nov). No other contributions to the repository, report or slides. |
 | **Patrick** | Dataset verification and documentation (W1); reusable functions (W2); combining the survey waves; before/after cleaning summary; RQ5 analysis and category-share chart; report dataset and ethics section |
 
 ### Weekly role plan (as agreed)
+This is the plan the group agreed at the start. Where tasks were done by someone other than the person assigned, the **Team contributions** table above shows who actually did them.
 <details>
 <summary>Roles by week and timetable</summary>
 
