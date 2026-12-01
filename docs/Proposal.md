@@ -14,7 +14,7 @@ To investigate how higher-education students use ChatGPT, how their patterns of 
 | 2 | To compare students' **emotional experiences** across levels of ChatGPT use and perceived study difficulty | Q15 (overall ChatGPT use), Q32 (emotions while using ChatGPT), Q33 (perceived study difficulty) | Students | 
 | 3 | To compare students' **use of AI chatbots, concerns about ChatGPT and awareness of ChatGPT policies** across survey years and study backgrounds | Q13 (AI chatbots used), Q15 (overall ChatGPT use), Q18 (use by study task), Q20 (institutional policy awareness), Q22 (ethical concerns), Q10 (field of study), **year** (survey wave) | Administrators |
 
-*Question numbers refer to the survey questionnaire (`data/questionnaire(2023-2024).pdf and questionnaire(2024-2025).pdf`).*
+*Question numbers refer to the survey questionnaire (`docs/questionnaire(2023-2024).pdf` and `docs/questionnaire(2024-2025).pdf`).*
 
 ### Answerable research questions 
 | # | Question | Linked objective |
