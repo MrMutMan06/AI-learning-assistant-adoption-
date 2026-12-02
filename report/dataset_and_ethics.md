@@ -16,7 +16,7 @@ The 2024-25 dataset has 22,963 rows and 180 columns. We combined it with the 202
 This meets the project requirement of more than 15,000 rows and more than 10 meaningful columns.
 
 ### Data cleaning
-We cleaned the combined data in a before and after notebook. The cleaned file is saved in `data/processed/`.
+We cleaned the combined data in `notebooks/03b_cleaning.ipynb` and compared it before and after in `notebooks/03c_before_after_cleaning.ipynb`. The cleaned file is saved in `data/processed/`.
 
 | | Before cleaning | After cleaning |
 |---|---|---|
@@ -25,7 +25,7 @@ We cleaned the combined data in a before and after notebook. The cleaned file is
 | Missing values | 2,514,934 | 2,452,551 |
 | Duplicate rows | 157 | 0 |
 
-We removed all 157 duplicate rows. We removed another 194 rows because [WRITE THE REASON FROM YOUR CLEANING NOTEBOOK]. We added one column, [WRITE THE COLUMN NAME AND WHAT IT IS FOR]. Many missing values remain because many survey questions were optional or only shown to some students. We checked data types and categories, and we flagged unusual values (outliers) instead of deleting them.
+We removed all 157 duplicate rows. We removed another 194 rows because they were almost empty: fewer than 7 of the 183 cells were filled in, which means at most 3 real answers (see `docs/cleaning_log.md`). We added one column, `Answered`, which counts how many cells each respondent filled in, so later analyses can see how complete each response is. Many missing values remain because many survey questions were optional or only shown to some students. We checked data types and categories, and we flagged unusual values (outliers) instead of deleting them.
 
 ### Limitations
 - The answers are self-reported, so they show what students say they do, not what they really do.

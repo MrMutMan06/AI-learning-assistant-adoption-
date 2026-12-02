@@ -52,7 +52,7 @@ Responses were collected through an online questionnaire (1KA) using convenience
 
 **Scale requirement.** The combined raw data has 46,181 rows; after cleaning, 45,830 rows × 184 columns remain, well above the required 15,000 rows × 10 meaningful columns (verified with `df.shape` in the notebooks).
 
-**Ethics and legal use.** Both waves are openly published under CC BY 4.0, which permits reuse with attribution; we credit the creators throughout. The data is anonymous: the publishers removed free-text answers and e-mail addresses before release, and participants were adults who gave voluntary consent under institutional ethics approval. Our repository contains no personal identifiers, credentials or private data. Because the sample is self-selected, we present results as descriptions of *these respondents*, not of all students worldwide, and we avoid causal language.
+**Ethics and legal use.** Both waves are openly published under CC BY 4.0, which permits reuse with attribution; we credit the creators throughout. The data is anonymous: the publishers removed free-text answers and e-mail addresses before release, and participants were adults who gave voluntary consent under institutional ethics approval. Both files were downloaded on 16 November 2026 and are kept unchanged in `data/raw/`; all changes are made on copies in `data/processed/`. We analyse the data only at group level, did not try to identify any respondent and did not link it to any other source. Our repository contains no personal identifiers, credentials or private data. Because the sample is self-selected, we present results as descriptions of *these respondents*, not of all students worldwide, and we avoid causal language.
 
 # 4. Methods
 
@@ -60,7 +60,7 @@ All analysis was done in Jupyter notebooks with pandas and Matplotlib, using rel
 
 1. **Combine the waves.** The two files were concatenated with a `year` column (2023 / 2024). Because the ChatGPT-use question changed format (a single yes/no `Q13` in 2023–24; tick boxes `Q13a`–`Q13f` in 2024–25), a shared `uses_chatgpt` column was built from `Q13` and `Q13a`.
 2. **Clean** the combined file (Section 5) and save it to `data/processed/combined_waves_clean.csv`.
-3. **Answer each research question in its own notebook** (`03_rq1_tasks.ipynb`, `RQ3.ipynb`, `RQ4.ipynb`, `RQ5.ipynb`, plus the RQ2 notebook). Each one filters to the respondents who were asked the relevant questions, then uses `groupby()`, `value_counts()`, `crosstab()` and aggregations (mean, median, shares).
+3. **Answer each research question in its own notebook** (`03d_rq1_tasks` to `03h_rq5_policy`; the notebooks are numbered in the order they run, and the whole repository rebuilds from the raw files with Restart & Run All). Each one filters to the respondents who were asked the relevant questions, then uses `groupby()`, `value_counts()`, `crosstab()` and aggregations (mean, median, shares).
 4. **Choose a summary measure that fits the data.** Most answers are ordinal 1–5 scales. Where we want to know *how many* students do something, we report the **percentage answering 4 or 5** (e.g. "often/always", "agree"). Where we compare groups on a scale, we report **means**, keeping the 1–5 labels on the charts so readers can interpret them. The two measures gave the same ranking wherever we compared them.
 5. **Compare over time** by grouping by survey year. The waves are different samples, so these are comparisons between groups, not within individuals.
 6. **Visualise** each answer with a different chart type, using a shared style (`notebooks/chart_style.py`) for consistent colours, fonts and export settings.
@@ -73,11 +73,11 @@ Cleaning followed one principle: **never invent or silently delete answers; flag
 
 | Issue found | Treatment | Reason |
 |----------------------|--------------------|----------------------|
-| Empty or incomplete rows with no usable answers | Removed (194 rows) | They carry no information to analyse |
-| Exact duplicate rows | Removed (157 rows) | The same submission saved twice |
+| Exact duplicate rows (all 183 columns identical) | Removed (157 rows) | A repeated row adds no information |
+| Near-empty rows (fewer than 7 of 183 cells filled) | Removed (194 rows) | At most 3 real answers; nothing to analyse |
 | Text in the numeric age column `Q3` (e.g. "20Years") | Number extracted with a regular expression | Recovers valid answers |
 | Birth years entered as ages (e.g. 2000) | Converted to age (survey year − birth year) | Clear intent of respondent |
-| Impossible ages (below 15 or above 80) | Set to missing, row kept | The rest of the answers are valid |
+| Ages outside the questionnaire's 18–100 range | Set to missing, row kept | The rest of the answers are valid |
 | Stray spaces and empty strings in text columns | Stripped / set to missing | Prevents "Italy " ≠ "Italy" |
 | Blank answers caused by survey skip logic | **Kept as missing** | Non-users were never asked Sections 2–9; filling would invent answers |
 | Rating columns outside the 1–5 / 0–1 range | Checked: none found | Automatic `assert` checks stop the notebook if this changes |
@@ -87,11 +87,11 @@ Cleaning followed one principle: **never invent or silently delete answers; flag
 | Measure | Before | After |
 |---|---|---|
 | Rows | 46,181 | 45,830 (351 removed) |
-| Columns | 183 | 184 (added `Answered`, the number of questions answered) |
+| Columns | 183 | 184 (added `Answered`, the number of filled cells) |
 | Duplicate rows | 157 | 0 |
 | Missing cells | 2,514,934 (29.8%) | 2,452,551 (29.1%) |
 
-About 29% of cells remain empty, almost all because of skip logic and drop-out (later survey sections were only shown to ChatGPT users, and some respondents stopped part-way). Each analysis therefore states its own sample size. Full detail is in `notebooks/clean_combined_waves.ipynb` and `notebooks/before_and_after_cleaning.ipynb`.
+About 29% of cells remain empty, almost all because of skip logic and drop-out (later survey sections were only shown to ChatGPT users, and some respondents stopped part-way). Each analysis therefore states its own sample size. Every decision and its reason is recorded in `docs/cleaning_log.md`; the code is in `notebooks/03b_cleaning.ipynb` and `03c_before_after_cleaning.ipynb`.
 
 # 6. Results
 
@@ -111,7 +111,7 @@ Summarising and brainstorming are in the top three in **every field of study**. 
 
 ## RQ2: Do heavier users report greater benefits?
 
-Yes, clearly. Agreement that "ChatGPT can increase my study efficiency" (`Q26e`) rises from 3.14 among students who use ChatGPT rarely to 4.30 among those who use it extensively, and agreement that it "can improve my grades" (`Q27b`) rises from 2.92 to 4.10. The increase is steady across all five levels of use and appears in both survey years (Figure 2). Light users are close to neutral about grade improvement; heavy users agree.
+Yes, clearly. Agreement that "ChatGPT can increase my study efficiency" (`Q26e`) rises from 3.14 among students who use ChatGPT rarely to 4.30 among those who use it extensively, and agreement that it "can improve my grades" (`Q27b`) rises from 2.91 to 4.10 (30,046 users who answered all three questions). The increase is steady across all five levels of use and appears in both survey years (Figure 2). Light users are close to neutral about grade improvement; heavy users agree.
 
 ## RQ3: Are paid subscribers more satisfied?
 
@@ -206,4 +206,4 @@ Ravšelj, D., Keržič, D., Tomaževič, N., Umek, L., Brezovar, N., … Aristov
 
 # Acknowledgement of AI use
 
-Aaron Muturi Mwangi used Claude (Anthropic's AI assistant, model Claude Opus 5.5) to help assemble and draft this final report, including the sections he wrote on behalf of other members, and to help produce the RQ3 analysis and its distribution histogram (`notebooks/RQ3.ipynb`). Claude drafted code and text at his request, checked the figures against the dataset and helped with the report's layout. Other members' use of AI is declared in their own notebooks. All results were computed from the repository's data and notebooks, and each member takes responsibility for, and can explain, their own sections.
+Aaron Muturi Mwangi used Claude (Anthropic's AI assistant, model Claude Opus 5.5) to help assemble and draft this final report, including the sections he wrote on behalf of other members, and to help produce the RQ3 analysis and its distribution histogram (`notebooks/03f_rq3_satisfaction.ipynb`). On a group call on 1 December 2026, the group also used Claude, through Aaron, to integrate the notebooks into one numbered, reproducible run order: fixing file paths, making the cleaning notebook reproduce the processed dataset, correcting the RQ2 study-efficiency variable (`Q26e`) in the notebook, report and slides, exporting every chart from code and writing `docs/cleaning_log.md`. Claude drafted code and text at his request, checked the figures against the dataset and helped with the report's layout. Other members' use of AI is declared in their own notebooks. All results were computed from the repository's data and notebooks, and each member takes responsibility for, and can explain, their own sections.
